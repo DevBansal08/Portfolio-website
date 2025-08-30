@@ -6,15 +6,16 @@
     <title>Portfolio • Dev Bansal</title>
     <style>
       :root {
-        /* Colors: 1 accent + neutrals (total = 4) */
+        /* Colors: 1 accent + neutrals */
         --bg: #0b0b0b;
         --text: #e6edf3;
         --muted: #9aa4ae;
-        --accent: #22d3ee; /* cyan/teal to match the reference */
+        --accent: #22d3ee;
         --radius: 18px;
         --frame-radius: 28px;
         --maxw: 1000px;
       }
+
       /* Base */
       * {
         box-sizing: border-box;
@@ -95,6 +96,8 @@
         padding: 10px 16px;
         width: 100%;
         background: color-mix(in srgb, var(--bg) 92%, var(--accent) 8%);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
       }
       .nav a {
         text-transform: lowercase;
@@ -103,6 +106,7 @@
         padding: 6px 10px;
         border-radius: 999px;
         transition: all 0.2s ease;
+        flex-shrink: 0;
       }
       .nav a:hover {
         background: rgba(34, 211, 238, 0.12);
@@ -120,7 +124,7 @@
       section {
         padding: 48px 8px;
         border-bottom: 1px dashed rgba(34, 211, 238, 0.25);
-        scroll-margin-top: 92px; /* accommodates sticky nav */
+        scroll-margin-top: 92px;
       }
       section:last-of-type {
         border-bottom: none;
@@ -241,11 +245,39 @@
         text-align: center;
       }
 
-      /* Responsive */
+      /* Responsive Tweaks */
+      @media (max-width: 500px) {
+        body {
+          font-size: 0.95rem;
+          line-height: 1.5;
+        }
+        .frame {
+          margin: 16px auto;
+          padding: 16px;
+        }
+        section {
+          padding: 32px 4px;
+        }
+        h1 {
+          font-size: clamp(24px, 6vw, 32px);
+        }
+        h2 {
+          font-size: clamp(18px, 5vw, 24px);
+        }
+        .github-heatmap img {
+          max-height: 200px;
+          object-fit: contain;
+        }
+      }
       @media (min-width: 700px) {
         .grid {
           grid-template-columns: repeat(2, 1fr);
         }
+        .social-links {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1000px) {
         .social-links {
           grid-template-columns: repeat(3, 1fr);
         }
@@ -298,13 +330,11 @@
 
       <main id="home">
         <section aria-labelledby="home-title">
-          <h1 id="home-title"><Data>Dev Bansal</Data></h1>
-          <p class="muted">
-           
-          </p>
+          <h1 id="home-title">Dev Bansal</h1>
           <p style="margin-top: 14px">
-            I am a 19 year old machine learning and data science enthusiast who is passionate about building practical AI systems and writing about model evaluation, safe deployment, and human-centered tooling.
-            
+            I am a 19 year old machine learning and data science enthusiast who
+            is passionate about building practical AI systems and writing about
+            model evaluation, safe deployment, and human-centered tooling.
           </p>
           <p style="margin-top: 18px">
             <span class="tag">open to opportunities</span>
@@ -315,12 +345,14 @@
         <section id="about" aria-labelledby="about-title">
           <h2 id="about-title">About</h2>
           <p>
-            I enjoy turning research ideas into shipped features. I am very passionate about machine learning and data science and I love to learn new things on daily basis. I also have a very keen interest in mathematics and Deep Learning.
-           
+            I enjoy turning research ideas into shipped features. I am very
+            passionate about machine learning and data science and I love to
+            learn new things on daily basis. I also have a very keen interest in
+            mathematics and Deep Learning.
           </p>
           <p class="muted" style="margin-top: 10px">
-            Skills: Python, PyTorch, TensorFlow, Keras, CUDA (basic), SQL,
-            data viz.
+            Skills: Python, PyTorch, TensorFlow, Keras, CUDA (basic), SQL, data
+            viz.
           </p>
         </section>
 
@@ -330,26 +362,36 @@
             <article class="card" role="listitem">
               <h3>Sharpner</h3>
               <p>
-                An AutoML no code tool that lets you train datasets on ML models in your browser and visualize them with a single click.
-          
+                An AutoML no code tool that lets you train datasets on ML models
+                in your browser and visualize them with a single click.
               </p>
               <div class="project-links">
-                <a href="https://sharpner.streamlit.app/" class="social-link">Link</a>
-                <a href="https://github.com/DevBansal08/Sharpner" class="social-link">Github</a>
+                <a
+                  href="https://sharpner.streamlit.app/"
+                  class="social-link"
+                  >Link</a
+                >
+                <a
+                  href="https://github.com/DevBansal08/Sharpner"
+                  class="social-link"
+                  >Github</a
+                >
               </div>
             </article>
             <article class="card" role="listitem">
               <h3>Credit Card Fraud Detection</h3>
               <p>
-                A credit card fraud detection model using logistic regression machine learning model. It helps you classify if a transaction is fraudulent or not.
+                A credit card fraud detection model using logistic regression
+                machine learning model. It helps you classify if a transaction
+                is fraudulent or not.
               </p>
               <div class="project-links">
-                
-                <a href="https://github.com/DevBansal08/Credit-Card-Fraud-Detection" class="social-link">Github</a>
+                <a
+                  href="https://github.com/DevBansal08/Credit-Card-Fraud-Detection"
+                  class="social-link"
+                  >Github</a
+                >
               </div>
-            </article>
-            
-              
             </article>
           </div>
         </section>
@@ -367,30 +409,42 @@
                 href="https://vita.had.co.nz/papers/tidy-data.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="display: inline-block; margin-left: 8px; padding: 2px 8px; background-color: #007bff; color: white; border: none; border-radius: 4px; text-decoration: none;"
+                style="
+                  display: inline-block;
+                  margin-left: 8px;
+                  padding: 2px 8px;
+                  background-color: #007bff;
+                  color: white;
+                  border: none;
+                  border-radius: 4px;
+                  text-decoration: none;
+                "
               >
                 Link
               </a>
             </li>
-          
-          
-          
             <li style="margin-bottom: 12px">
               <span class="dot" aria-hidden="true"></span>
-              <strong>Attention is all you need</strong> 
+              <strong>Attention is all you need</strong>
               <a
                 href="https://arxiv.org/abs/1706.03762"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="display: inline-block; margin-left: 8px; padding: 2px 8px; background-color: #007bff; color: white; border: none; border-radius: 4px; text-decoration: none;"
+                style="
+                  display: inline-block;
+                  margin-left: 8px;
+                  padding: 2px 8px;
+                  background-color: #007bff;
+                  color: white;
+                  border: none;
+                  border-radius: 4px;
+                  text-decoration: none;
+                "
               >
                 Link
               </a>
             </li>
-            
-          
           </ul>
-          
         </section>
 
         <section id="socials" aria-labelledby="socials-title">
@@ -436,12 +490,11 @@
           />
         </div>
         <div style="margin-top: 20px">
-          © <span id="y">2025</span> Your Name • Built with basic HTML + CSS
+          © <span id="y">2025</span> Dev Bansal • Built with basic HTML + CSS
         </div>
       </footer>
     </div>
     <script>
-      // tiny enhancement: update year automatically (optional)
       document.getElementById("y").textContent = new Date().getFullYear();
     </script>
   </body>
